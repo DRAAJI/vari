@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر VARITEKS-ALG</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- التنبيه -->
+    <div id="toast" class="toast">
+        <p id="toast-text"></p>
+    </div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">VARITEKS-ALG</a>
+                <nav>
+                    <ul>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li>
+                            <a href="#cart">
+                                سلة المشتريات
+                                <span id="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- القسم الترحيبي -->
+        <section class="hero">
+            <h1>أهلاً بك في متجر VARITEKS-ALG!</h1>
+            <p>موقعك الأول للمواد شبه الطبية عالية الجودة.</p>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section id="products" class="products-section">
+            <h2 class="section-title">منتجاتنا</h2>
+            <div class="products-grid">
+                <!-- منتج 1 -->
+                <div class="product-card">
+                    <div class="product-image">صورة المنتج 1</div>
+                    <div class="product-info">
+                        <h3 class="product-name">سند للركبة</h3>
+                        <p class="product-description">سند طبي مرن لدعم الركبة أثناء الأنشطة الرياضية واليومية.</p>
+                        <div class="product-footer">
+                            <span class="product-price">2500 د.ج</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(1, 'سند للركبة', 2500)">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منتج 2 -->
+                <div class="product-card">
+                    <div class="product-image">صورة المنتج 2</div>
+                    <div class="product-info">
+                        <h3 class="product-name">حزام الظهر الطبي</h3>
+                        <p class="product-description">حزام داعم للظهر يوفر الراحة ويساعد في تخفيف آلام العمود الفقري.</p>
+                        <div class="product-footer">
+                            <span class="product-price">4500 د.ج</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(2, 'حزام الظهر الطبي', 4500)">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منتج 3 -->
+                <div class="product-card">
+                    <div class="product-image">صورة المنتج 3</div>
+                    <div class="product-info">
+                        <h3 class="product-name">جهاز قياس الضغط</h3>
+                        <p class="product-description">جهاز رقمي دقيق وسهل الاستخدام لقياس ضغط الدم في المنزل.</p>
+                        <div class="product-footer">
+                            <span class="product-price">8000 د.ج</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(3, 'جهاز قياس الضغط', 8000)">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم سلة المشتريات -->
+        <section id="cart" class="cart-section">
+            <h2 class="section-title">سلة المشتريات</h2>
+            <div id="cart-items">
+                <p class="cart-empty">سلة المشتريات فارغة.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إتمام الشراء -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">معلومات العميل</h3>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="fullName" class="form-label">الاسم الكامل *</label>
+                    <input type="text" id="fullName" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber" class="form-label">رقم الهاتف *</label>
+                    <input type="tel" id="phoneNumber" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                    <input type="email" id="email" class="form-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="address" class="form-label">العنوان *</label>
+                    <input type="text" id="address" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="city" class="form-label">المدينة *</label>
+                    <input type="text" id="city" class="form-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes" class="form-label">ملاحظات إضافية</label>
+                    <textarea id="notes" class="form-input" rows="3" placeholder="أي ملاحظات خاصة بالطلب..."></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" id="submit-btn" class="btn-primary">تأكيد الطلب</button>
+                    <button type="button" onclick="hideCheckoutModal()" class="btn-secondary">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 VARITEKS-ALG. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- ربط ملف JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
