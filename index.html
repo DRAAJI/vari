@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر VARITEKS-ALG</title>
+    <!-- استيراد Tailwind CSS من CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <!-- خط Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif, Arial, sans-serif;
+            direction: rtl;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        /* أنماط احتياطية في حالة عدم تحميل Tailwind */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .bg-white {
+            background-color: white;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .p-4 {
+            padding: 1rem;
+        }
+
+        .p-6 {
+            padding: 1.5rem;
+        }
+
+        .p-8 {
+            padding: 2rem;
+        }
+
+        .mt-4 {
+            margin-top: 1rem;
+        }
+
+        .mt-6 {
+            margin-top: 1.5rem;
+        }
+
+        .mt-8 {
+            margin-top: 2rem;
+        }
+
+        .mt-12 {
+            margin-top: 3rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+
+        .shadow-md {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+
+        @media (min-width: 640px) {
+            .sm\\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .gap-6 {
+            gap: 1.5rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .text-teal-600 {
+            color: #0d9488;
+        }
+
+        .bg-teal-600 {
+            background-color: #0d9488;
+        }
+
+        .bg-teal-500 {
+            background-color: #14b8a6;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .py-3 {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        .rounded-full {
+            border-radius: 9999px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+        /* تصميم التنبيهات */
+        .toast {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background-color: #0d9488;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .toast.show {
+            display: block;
+            opacity: 1;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .modal.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- التنبيه (Toast) -->
+    <div id="toast-message" class="toast">
+        <p id="toast-text"></p>
+    </div>
+
+    <!-- شريط التنقل (Navbar) -->
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-600">VARITEKS-ALG</a>
+            <nav>
+                <ul class="flex space-x-4 space-x-reverse items-center">
+                    <li><a href="#products" class="text-gray-600 hover:text-teal-600 font-medium">المنتجات</a></li>
+                    <li>
+                        <a href="#cart" class="text-gray-600 hover:text-teal-600 font-medium relative">
+                            سلة المشتريات
+                            <!-- أيقونة السلة (Cart Icon) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            <span id="cart-item-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- رسالة ترحيبية -->
+    <main class="container mx-auto px-4 py-8">
+        <section class="bg-teal-600 text-white rounded-lg p-8 shadow-md text-center">
+            <h1 class="text-4xl font-bold mb-2">أهلاً بك في متجر VARITEKS-ALG!</h1>
+            <p class="text-xl">موقعك الأول للمواد شبه الطبية عالية الجودة.</p>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section id="products" class="mt-12">
+            <h2 class="text-3xl font-bold text-center mb-8">منتجاتنا</h2>
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- منتج 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/00796B/FFFFFF?text=Product+1" alt="منتج شبه طبي 1" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-900">سند للركبة</h3>
+                        <p class="mt-2 text-gray-600">سند طبي مرن لدعم الركبة أثناء الأنشطة الرياضية واليومية.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-teal-600">2500 د.ج</span>
+                            <button onclick="addToCart({id: 1, name: 'سند للركبة', price: 2500, image: 'https://placehold.co/600x400/00796B/FFFFFF?text=Product+1'})" class="bg-teal-500 text-white px-4 py-2 rounded-full hover:bg-teal-700 transition-colors duration-300">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- منتج 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/00796B/FFFFFF?text=Product+2" alt="منتج شبه طبي 2" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-900">حزام الظهر الطبي</h3>
+                        <p class="mt-2 text-gray-600">حزام داعم للظهر يوفر الراحة ويساعد في تخفيف آلام العمود الفقري.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-teal-600">4500 د.ج</span>
+                            <button onclick="addToCart({id: 2, name: 'حزام الظهر الطبي', price: 4500, image: 'https://placehold.co/600x400/00796B/FFFFFF?text=Product+2'})" class="bg-teal-500 text-white px-4 py-2 rounded-full hover:bg-teal-700 transition-colors duration-300">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- منتج 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/00796B/FFFFFF?text=Product+3" alt="منتج شبه طبي 3" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-gray-900">جهاز قياس الضغط</h3>
+                        <p class="mt-2 text-gray-600">جهاز رقمي دقيق وسهل الاستخدام لقياس ضغط الدم في المنزل.</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-2xl font-bold text-teal-600">8000 د.ج</span>
+                            <button onclick="addToCart({id: 3, name: 'جهاز قياس الضغط', price: 8000, image: 'https://placehold.co/600x400/00796B/FFFFFF?text=Product+3'})" class="bg-teal-500 text-white px-4 py-2 rounded-full hover:bg-teal-700 transition-colors duration-300">أضف إلى السلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم سلة المشتريات -->
+        <section id="cart" class="mt-12 bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-3xl font-bold text-center mb-8">سلة المشتريات</h2>
+            <div id="cart-items" class="space-y-4">
+                <!-- ستتم إضافة عناصر السلة هنا بواسطة JavaScript -->
+            </div>
+            <div id="cart-summary" class="mt-6 pt-4 border-t-2 border-gray-200">
+                <div class="flex justify-between items-center text-xl font-bold">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total" class="text-teal-600">0 د.ج</span>
+                </div>
+                <div class="flex space-x-4 space-x-reverse mt-4">
+                    <button onclick="showCheckoutModal()" class="flex-1 bg-teal-600 text-white text-xl py-3 rounded-lg hover:bg-teal-800 transition-colors duration-300">إتمام الشراء</button>
+                    <button onclick="clearCart()" class="flex-1 bg-red-500 text-white text-xl py-3 rounded-lg hover:bg-red-700 transition-colors duration-300">إفراغ السلة</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة إتمام الشراء (Modal) -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">معلومات العميل</h3>
+            <form id="checkout-form" onsubmit="event.preventDefault(); completePurchase();" class="space-y-4">
+                <div>
+                    <label for="fullName" class="block text-sm font-medium text-gray-700">الاسم الكامل</label>
+                    <input type="text" id="fullName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm p-2" required>
+                </div>
+                <div>
+                    <label for="phoneNumber" class="block text-sm font-medium text-gray-700">رقم الهاتف</label>
+                    <input type="tel" id="phoneNumber" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm p-2" required>
+                </div>
+                <div>
+                    <label for="address" class="block text-sm font-medium text-gray-700">العنوان</label>
+                    <input type="text" id="address" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm p-2" required>
+                </div>
+                <div>
+                    <label for="city" class="block text-sm font-medium text-gray-700">المدينة</label>
+                    <input type="text" id="city" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm p-2" required>
+                </div>
+                <div class="flex space-x-4 space-x-reverse mt-6">
+                    <button type="submit" class="flex-1 bg-teal-600 text-white text-lg py-2 rounded-lg hover:bg-teal-800 transition-colors duration-300">تأكيد الطلب</button>
+                    <button type="button" onclick="hideCheckoutModal()" class="flex-1 bg-gray-300 text-gray-800 text-lg py-2 rounded-lg hover:bg-gray-400 transition-colors duration-300">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12 text-center">
+        <p>&copy; 2024 VARITEKS-ALG. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // سلة المشتريات
+        let cart = [];
+        // البريد الإلكتروني الذي سيتم إرسال الطلبات إليه
+        const adminEmail = "draajiaddi@gmail.com";
+
+        // العناصر
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total');
+        const cartItemCountElement = document.getElementById('cart-item-count');
+        const toastMessageElement = document.getElementById('toast-message');
+        const toastTextElement = document.getElementById('toast-text');
+        const checkoutModal = document.getElementById('checkout-modal');
+        const checkoutForm = document.getElementById('checkout-form');
+
+        // وظيفة لعرض رسالة التنبيه (Toast)
+        function showToast(message) {
+            toastTextElement.textContent = message;
+            toastMessageElement.classList.add('show');
+            setTimeout(() => {
+                toastMessageElement.classList.remove('show');
+            }, 3000); // إخفاء التنبيه بعد 3 ثوانٍ
+        }
+        
+        // وظيفة لإظهار نافذة إتمام الشراء
+        function showCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('سلة المشتريات فارغة. يرجى إضافة منتجات أولاً.');
+                return;
+            }
+            checkoutModal.classList.add('show');
+        }
+
+        // وظيفة لإخفاء نافذة إتمام الشراء
+        function hideCheckoutModal() {
+            checkoutModal.classList.remove('show');
+            checkoutForm.reset();
+        }
+
+        // وظيفة لإتمام عملية الشراء (هنا يتم إرسال البيانات)
+        function completePurchase() {
+            const fullName = document.getElementById('fullName').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+
+            // جمع بيانات الطلب
+            const orderDetails = {
+                toEmail: adminEmail, // البريد الإلكتروني المستهدف
+                customerInfo: {
+                    fullName,
+                    phoneNumber,
+                    address,
+                    city
+                },
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+            };
+
+            // **ملاحظة:** لا يمكن إرسال بريد إلكتروني من هنا مباشرة لأسباب أمنية.
+            // **هذا الجزء يجب أن يتصل بخادم (backend) يقوم بإرسال البريد الإلكتروني.**
+            // لعرض البيانات فقط، سنستخدم console.log.
+            console.log("بيانات الطلب الجاهزة للإرسال:", orderDetails);
+
+            // إظهار رسالة تأكيد للمستخدم
+            showToast('تم إرسال طلبك بنجاح! شكراً لك.');
+            
+            // إفراغ السلة
+            cart = [];
+            renderCart();
+            
+            // إخفاء النافذة
+            hideCheckoutModal();
+        }
+
+        // وظيفة لإضافة منتج إلى السلة
+        function addToCart(product) {
+            const existingProduct = cart.find(item => item.id === product.id);
+            if (existingProduct) {
+                existingProduct.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            renderCart();
+            showToast(`تم إضافة ${product.name} إلى سلة المشتريات.`);
+        }
+
+        // وظيفة لزيادة كمية المنتج في السلة
+        function increaseQuantity(productId) {
+            const product = cart.find(item => item.id === productId);
+            if (product) {
+                product.quantity++;
+            }
+            renderCart();
+        }
+
+        // وظيفة لإنقاص كمية المنتج في السلة
+        function decreaseQuantity(productId) {
+            const product = cart.find(item => item.id === productId);
+            if (product && product.quantity > 1) {
+                product.quantity--;
+            } else if (product && product.quantity === 1) {
+                removeFromCart(productId);
+            }
+            renderCart();
+        }
+
+        // وظيفة لعرض السلة
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let itemCount = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-gray-500">سلة المشتريات فارغة.</p>';
+                cartTotalElement.textContent = `0 د.ج`;
+                cartItemCountElement.textContent = `0`;
+                return;
+            }
+
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                itemCount += item.quantity;
+                const cartItemDiv = document.createElement('div');
+                cartItemDiv.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg';
+                cartItemDiv.innerHTML = `
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                        <div>
+                            <h4 class="text-lg font-bold">${item.name}</h4>
+                            <p class="text-gray-500">${item.price} د.ج</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 space-x-reverse">
+                        <!-- أزرار التحكم بالكمية -->
+                        <div class="flex items-center">
+                            <button onclick="decreaseQuantity(${item.id})" class="bg-gray-200 text-gray-700 px-2 py-1 rounded-full hover:bg-gray-300 transition-colors duration-300">-</button>
+                            <span class="mx-2 font-bold">${item.quantity}</span>
+                            <button onclick="increaseQuantity(${item.id})" class="bg-gray-200 text-gray-700 px-2 py-1 rounded-full hover:bg-gray-300 transition-colors duration-300">+</button>
+                        </div>
+                        <span class="text-lg font-bold">${item.price * item.quantity} د.ج</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItemDiv);
+            });
+
+            cartTotalElement.textContent = `${total} د.ج`;
+            cartItemCountElement.textContent = `${itemCount}`;
+        }
+
+        // وظيفة لإزالة منتج من السلة
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            renderCart();
+            showToast('تمت إزالة المنتج من السلة.');
+        }
+        
+        // وظيفة لإفراغ السلة
+        function clearCart() {
+            cart = [];
+            renderCart();
+            showToast('تم إفراغ سلة المشتريات.');
+        }
+
+        // عرض السلة عند تحميل الصفحة
+        window.onload = renderCart;
+    </script>
+</body>
+</html>
